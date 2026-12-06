@@ -1,0 +1,25 @@
+name: Build Hi-Z Rescue VST3
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-vst3:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build and bundle VST3
+        run: cargo xtask bundle hi_z_rescue --release
+
+      - name: Upload hi_z_rescue.vst3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hi_z_rescue-vst3-windows
+          path: target/bundled/hi_z_rescue.vst3
