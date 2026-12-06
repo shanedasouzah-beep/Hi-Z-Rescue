@@ -338,8 +338,8 @@ impl Plugin for HiZRescue {
 
 impl Vst3Plugin for HiZRescue {
     const VST3_CLASS_ID: [u8; 16] = *b"HiZRescuePlg0001";
-    const VST3_SUBCATEGORIES: &'static [Vst3Subcategory] =
-        &[Vst3Subcategory::Fx, Vst3Subcategory::Eq, Vst3Subcategory::Guitar];
+    const VST3_SUBCATEGORIES: &'static [Vst3SubCategory] =
+        &[Vst3SubCategory::Fx, Vst3SubCategory::Eq, Vst3SubCategory::Guitar];
 }
 
 nih_export_vst3!(HiZRescue);
