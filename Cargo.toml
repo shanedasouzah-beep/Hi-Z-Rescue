@@ -1,0 +1,16 @@
+[package]
+name = "hi_z_rescue"
+version = "0.1.0"
+edition = "2021"
+authors = ["Hi-Z Rescue"]
+license = "ISC"
+description = "Restores lost high-frequency pickup resonance and sparkle when recording high-Z guitar or bass into a low-Z input"
+
+[workspace]
+members = ["xtask"]
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+nih_plug = { git = "https://github.com/robbert-vdh/nih-plug.git", features = ["assert_process_allocs"] }
