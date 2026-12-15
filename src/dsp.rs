@@ -18,6 +18,24 @@ impl Biquad {
         self.z2 = 0.0;
     }
 
+    /// Magnitude response in dB at `freq` Hz for `sample_rate` Hz.
+    pub fn magnitude_db(&self, freq: f32, sample_rate: f32) -> f32 {
+        let w = 2.0 * PI * freq / sample_rate;
+        let cos_w = w.cos();
+        let sin_w = w.sin();
+        let cos_2w = (2.0 * w).cos();
+        let sin_2w = (2.0 * w).sin();
+
+        let num_re = self.b0 + self.b1 * cos_w + self.b2 * cos_2w;
+        let num_im = -self.b1 * sin_w - self.b2 * sin_2w;
+        let den_re = 1.0 + self.a1 * cos_w + self.a2 * cos_2w;
+        let den_im = -self.a1 * sin_w - self.a2 * sin_2w;
+
+        let num_sq = num_re * num_re + num_im * num_im;
+        let den_sq = (den_re * den_re + den_im * den_im).max(1e-20);
+        10.0 * (num_sq / den_sq).max(1e-12).log10()
+    }
+
     #[inline]
     pub fn process(&mut self, x: f32) -> f32 {
         let y = self.b0 * x + self.z1;
